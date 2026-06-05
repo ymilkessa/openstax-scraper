@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yofti.xyz/krew-take-home/schema",
+  "title": "PageRecord",
+  "description": "An AI-ready document object for one OpenStax content page.",
+  "type": "object",
+  "required": ["id", "url", "title", "body_text", "source", "content_type"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "description": "sha1(url); stable primary key." },
+    "url": { "type": "string", "format": "uri" },
+    "title": { "type": "string" },
+    "body_text": { "type": "string", "description": "Cleaned Markdown with LaTeX math." },
+    "body_format": { "type": "string", "enum": ["markdown"] },
+    "source": {
+      "type": "object",
+      "required": ["site", "book"],
+      "additionalProperties": false,
+      "properties": {
+        "site": { "type": "string" },
+        "book": { "type": "string" },
+        "book_title": { "type": ["string", "null"] },
+        "chapter": { "type": ["string", "null"] },
+        "section": { "type": ["string", "null"] },
+        "page_slug": { "type": ["string", "null"] }
+      }
+    },
+    "content_type": {
+      "type": "string",
+      "enum": ["textbook_section", "chapter_intro", "chapter_summary",
+               "glossary", "reference"]
+    },
+    "char_count": { "type": "integer", "minimum": 0 },
+    "word_count": { "type": "integer", "minimum": 0 },
+    "math_density": { "type": "number", "minimum": 0 },
+    "n_images": { "type": "integer", "minimum": 0 },
+    "image_urls": { "type": "array", "items": { "type": "string", "format": "uri" } },
+    "language": { "type": ["string", "null"] },
+    "reading_time_min": { "type": ["number", "null"], "minimum": 0 },
+    "keywords": { "type": "array", "items": { "type": "string" } },
+    "content_hash": { "type": "string" },
+    "fetched_at": { "type": ["string", "null"], "format": "date-time" },
+    "scraper_version": { "type": "string" }
+  }
+}

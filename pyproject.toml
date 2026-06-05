@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openstax-scraper"
+version = "0.1.3"
+description = "Scrape OpenStax math textbooks into AI-ready JSON (Markdown + LaTeX), with optional problem/solution pairs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Yoftahe Milkessa", email = "yoftahemilkessa@gmail.com" }]
+keywords = ["openstax", "scraper", "textbook", "rag", "llm", "markdown", "mathml", "latex"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Education",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+    "Topic :: Text Processing :: Markup :: Markdown",
+]
+dependencies = [
+    "requests>=2.31",
+    "lxml>=5.0",
+    "markdownify>=0.12",
+    "jsonschema>=4.0",
+    "langdetect>=1.0.9",
+    "yake>=0.4.8",
+    # Resolves the OS-appropriate per-user cache directory (the page cache lives
+    # outside --output-dir so it's shared across runs). The packaging-ecosystem
+    # standard (pip/poetry use it); pure-Python, no transitive deps.
+    "platformdirs>=4.0",
+    # Used only by --get-qa (LLM-backed solutions-manual discovery), but kept in
+    # core deps so the package can run --get-qa without an extra install step.
+    "anthropic>=0.40",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5", "build>=1.0", "twine>=5.0"]
+
+[project.urls]
+Homepage = "https://github.com/yoftahe/openstax-scraper"
+Repository = "https://github.com/yoftahe/openstax-scraper"
+
+[project.scripts]
+scrape_openstax = "openstax_scraper.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+# Ship the JSON Schemas (output contract, used by --validate) and the LLM prompt
+# templates (used by --get-qa) inside the wheel so a plain `pip install` works.
+openstax_scraper = ["schemas/*.json", "prompts/*.md"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 90
+target-version = "py310"

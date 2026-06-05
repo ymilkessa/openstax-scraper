@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yofti.xyz/krew-take-home/qa-schema",
+  "title": "QuestionAndAnswer",
+  "description": "A practice problem paired with its worked solution from an OpenStax book.",
+  "type": "object",
+  "required": ["id", "question", "answer", "source", "question_url", "answer_url", "question_fragment"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "description": "sha1(question_url, fragment); stable primary key." },
+    "question": { "type": "string", "description": "Problem statement as Markdown with LaTeX math." },
+    "answer": { "type": "string", "description": "Worked solution as Markdown with LaTeX math." },
+    "source": {
+      "type": "object",
+      "required": ["site", "book"],
+      "additionalProperties": false,
+      "properties": {
+        "site": { "type": "string" },
+        "book": { "type": "string" },
+        "book_title": { "type": ["string", "null"] },
+        "chapter": { "type": ["string", "null"] },
+        "section": { "type": ["string", "null"] },
+        "page_slug": { "type": ["string", "null"] }
+      }
+    },
+    "question_url": { "type": "string", "format": "uri" },
+    "answer_url": { "type": "string", "format": "uri" },
+    "question_fragment": { "type": "string" },
+    "label": { "type": ["string", "null"] },
+    "content_hash": { "type": "string" },
+    "fetched_at": { "type": ["string", "null"], "format": "date-time" },
+    "scraper_version": { "type": "string" }
+  }
+}
